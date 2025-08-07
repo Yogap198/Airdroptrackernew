@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Airdrop Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/icon.png" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Airdrop Tracker</h1>
+      <button id="toggle-mode">Toggle Dark/Light</button>
+    </header>
+
+    <!-- Form Input -->
+    <section class="form-section">
+      <div class="form-grid">
+        <input type="text" id="project" placeholder="Project" />
+        <select id="category">
+          <option value="">Kategori</option>
+          <option value="Quest">Quest</option>
+          <option value="Retro">Retro</option>
+          <option value="Depin">Depin</option>
+          <option value="Tesnet">Tesnet</option>
+          <option value="Paste">Paste</option>
+          <option value="Mini Apps">Mini Apps</option>
+          <option value="Exchange">Exchange</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="status">
+          <option value="">Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Claimed">Claimed</option>
+          <option value="Distributed">Distributed</option>
+        </select>
+        <input type="text" id="wallet" placeholder="Wallet" />
+        <input type="text" id="source" placeholder="Source / Link" />
+        <input type="number" id="reward" placeholder="Reward ($)" />
+        <input type="number" id="cost" placeholder="Cost ($)" />
+        <input type="text" id="note" placeholder="Note" />
+        <button id="add-btn">Tambah</button>
+      </div>
+    </section>
+
+    <!-- Data Tabel -->
+    <section>
+      <h2>Data Airdrop</h2>
+      <table id="airdrop-table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Kategori</th>
+            <th>Tanggal</th>
+            <th>Status</th>
+            <th>Wallet</th>
+            <th>Source</th>
+            <th>Reward</th>
+            <th>Cost</th>
+            <th>Net</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Rekap Bulanan -->
+    <section>
+      <h2>Rekap Bulanan</h2>
+      <canvas id="monthlyChart"></canvas>
+      <p>Rekap Pendapatan Bulanan (Net)</p>
+      <div id="monthlyNet">$0.00</div>
+    </section>
+
+    <!-- Rekap Tahunan -->
+    <section>
+      <h2>Rekap Tahunan</h2>
+      <canvas id="yearlyChart"></canvas>
+      <p>Rekap Pendapatan Tahunan (Net)</p>
+      <div id="yearlyNet">$0.00</div>
+    </section>
+
+    <!-- Export Buttons -->
+    <section class="export-section">
+      <button id="exportExcel">Export Excel</button>
+      <button id="exportPDF">Export PDF</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <h3>🚀 Airdrop Tracker Web App</h3>
+      <p>A simple and responsive web app for tracking your crypto airdrops.</p>
+      <ul>
+        <li>✅ Add & remove airdrop entries</li>
+        <li>✅ Auto-calculate Net Income (Reward - Cost)</li>
+        <li>✅ Monthly & Yearly income charts</li>
+        <li>✅ Export to PDF</li>
+        <li>✅ Dark/Light mode toggle</li>
+        <li>✅ Mobile friendly</li>
+        <li>✅ No backend – everything stored in <code>localStorage</code></li>
+      </ul>
+      <p>👥 Join Our Community:<br>
+        👉 <a href="https://facebook.com/groups/1451821089404990/" target="_blank">Facebook Group</a></p>
+      <p>Built with ❤️ by <strong>Yoga Pangestu</strong>.</p>
+    </footer>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/export.js"></script>
+</body>
+</html>
